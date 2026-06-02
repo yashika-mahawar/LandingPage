@@ -1,0 +1,687 @@
+/* ========================= */
+/* CSS VARIABLES */
+/* ========================= */
+
+:root{
+
+    --primary:#38bdf8;
+
+    --secondary:#8b5cf6;
+
+    --dark:#050816;
+
+    --light:#ffffff;
+
+    --gray:#cbd5e1;
+
+    --glass:
+        rgba(255,255,255,0.08);
+}
+
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ========================= */
+/* BODY */
+/* ========================= */
+
+body{
+
+    font-family:'Poppins', sans-serif;
+
+    background:var(--dark);
+
+    color:var(--light);
+
+    overflow-x:hidden;
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar{
+
+    width:100%;
+
+    padding:22px 8%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    position:fixed;
+
+    top:0;
+
+    z-index:100;
+
+    background:
+        rgba(5,8,22,0.6);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.1);
+}
+
+/* Logo */
+
+.logo{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    color:var(--primary);
+
+    text-shadow:
+        0 0 15px var(--primary);
+
+    cursor:pointer;
+
+    transition:0.5s;
+}
+
+/* Logo Hover */
+
+.logo:hover{
+
+    transform:
+        scale(1.1)
+        rotate(-3deg);
+}
+
+/* Nav Links */
+
+.nav-links{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:28px;
+}
+
+/* Links */
+
+.nav-links a{
+
+    color:var(--light);
+
+    text-decoration:none;
+
+    position:relative;
+
+    transition:0.4s;
+
+    font-size:16px;
+}
+
+/* Underline Animation */
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:-6px;
+
+    width:0;
+
+    height:3px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    transition:0.5s;
+}
+
+/* Hover */
+
+.nav-links a:hover{
+
+    color:var(--primary);
+}
+
+.nav-links a:hover::after{
+
+    width:100%;
+}
+
+/* ========================= */
+/* HERO SECTION */
+/* ========================= */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:
+        120px 8% 50px;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* ========================= */
+/* GLOW CIRCLES */
+/* ========================= */
+
+.circle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    animation:
+        floating 8s infinite ease-in-out;
+}
+
+/* Circle 1 */
+
+.circle1{
+
+    width:300px;
+    height:300px;
+
+    background:
+        rgba(56,189,248,0.35);
+
+    top:10%;
+    left:-100px;
+}
+
+/* Circle 2 */
+
+.circle2{
+
+    width:250px;
+    height:250px;
+
+    background:
+        rgba(139,92,246,0.35);
+
+    bottom:0;
+    right:-70px;
+
+    animation-delay:2s;
+}
+
+/* ========================= */
+/* HERO CONTENT */
+/* ========================= */
+
+.hero-content{
+
+    max-width:600px;
+
+    z-index:10;
+}
+
+/* Heading */
+
+.hero-content h1{
+
+    font-size:75px;
+
+    line-height:1.1;
+
+    margin-bottom:25px;
+
+    text-shadow:
+        0 0 30px rgba(56,189,248,0.5);
+
+    animation:
+        fadeUp 1s ease;
+}
+
+/* Decorative Line */
+
+.hero-content h1::after{
+
+    content:"";
+
+    display:block;
+
+    width:180px;
+
+    height:6px;
+
+    margin-top:15px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary)
+        );
+}
+
+/* Paragraph */
+
+.hero-content p{
+
+    color:var(--gray);
+
+    line-height:1.9;
+
+    font-size:18px;
+
+    margin-bottom:35px;
+
+    animation:
+        fadeUp 1.4s ease;
+}
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
+
+.buttons{
+
+    display:flex;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:40px;
+}
+
+/* Common Button */
+
+.btn{
+
+    padding:15px 36px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:
+        all 0.5s ease;
+}
+
+/* Shine Effect */
+
+.btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-100%;
+
+    width:100%;
+    height:100%;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,0.5),
+            transparent
+        );
+
+    transition:0.7s;
+}
+
+/* Hover Shine */
+
+.btn:hover::before{
+
+    left:100%;
+}
+
+/* Primary Button */
+
+.primary-btn{
+
+    background:
+        linear-gradient(
+            45deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    color:white;
+
+    box-shadow:
+        0 10px 30px rgba(56,189,248,0.4);
+}
+
+/* Hover */
+
+.primary-btn:hover{
+
+    transform:
+        translateY(-8px)
+        scale(1.08);
+
+    box-shadow:
+        0 15px 40px rgba(56,189,248,0.7);
+}
+
+/* Focus */
+
+.primary-btn:focus{
+
+    outline:4px solid yellow;
+}
+
+/* Secondary Button */
+
+.secondary-btn{
+
+    background:transparent;
+
+    border:2px solid rgba(255,255,255,0.3);
+
+    color:white;
+}
+
+/* Hover */
+
+.secondary-btn:hover{
+
+    background:white;
+
+    color:#111827;
+
+    transform:
+        rotate(-4deg)
+        scale(1.08);
+}
+
+/* Focus */
+
+.secondary-btn:focus{
+
+    outline:4px solid lime;
+}
+
+/* ========================= */
+/* SOCIAL ICONS */
+/* ========================= */
+
+.social-icons{
+
+    display:flex;
+
+    gap:18px;
+}
+
+/* Icons */
+
+.social-icons a{
+
+    width:50px;
+    height:50px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:20px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    border:
+        1px solid rgba(255,255,255,0.1);
+
+    transition:0.5s;
+}
+
+/* Hover */
+
+.social-icons a:hover{
+
+    transform:
+        translateY(-10px)
+        rotate(8deg)
+        scale(1.15);
+
+    background:var(--primary);
+
+    box-shadow:
+        0 0 25px var(--primary);
+}
+
+/* ========================= */
+/* HERO IMAGE */
+/* ========================= */
+
+.hero-image{
+
+    position:relative;
+
+    z-index:10;
+}
+
+/* Decorative Border */
+
+.hero-image::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-15px;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            45deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    z-index:-1;
+
+    animation:
+        rotateBorder 6s linear infinite;
+}
+
+/* Image */
+
+.hero-image img{
+
+    width:420px;
+
+    border-radius:25px;
+
+    object-fit:cover;
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.5);
+
+    transition:0.7s;
+}
+
+/* Image Hover */
+
+.hero-image img:hover{
+
+    transform:
+        scale(1.05)
+        rotate(2deg);
+}
+
+/* ========================= */
+/* ANIMATIONS */
+/* ========================= */
+
+/* Floating */
+
+@keyframes floating{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-35px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* Fade Up */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(50px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+/* Rotating Border */
+
+@keyframes rotateBorder{
+
+    0%{
+        filter:hue-rotate(0deg);
+    }
+
+    100%{
+        filter:hue-rotate(360deg);
+    }
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:992px){
+
+    .hero{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:60px;
+    }
+
+    .hero-content h1{
+
+        font-size:55px;
+    }
+
+    .hero-content h1::after{
+
+        margin:auto;
+        margin-top:15px;
+    }
+
+    .buttons{
+
+        justify-content:center;
+    }
+
+    .social-icons{
+
+        justify-content:center;
+    }
+}
+
+@media(max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:18px;
+    }
+
+    .nav-links{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+    }
+
+    .hero-content h1{
+
+        font-size:40px;
+    }
+
+    .hero-content p{
+
+        font-size:15px;
+    }
+
+    .hero-image img{
+
+        width:100%;
+        max-width:340px;
+    }
+
+    .btn{
+
+        width:100%;
+    }
+}
